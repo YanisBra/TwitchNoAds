@@ -8,7 +8,7 @@ Chrome extension in **Manifest V3** designed to bypass and block 100% of ads on 
 * **Ultra-Reliable Ad Blocking:** Uses the `video-swap-new` method to intercept Twitch Web Workers at the very beginning of page loading (`document_start`), guaranteeing 100% blocking without purple screens. Features a persistent, native-style status badge ("Bypassing ad") on the player during the ad bypass.
 * **Quick Rewind & Live Buttons:**
   * Perfectly integrated into the Twitch video player, naturally positioned between the Play/Pause button and the Volume control.
-  * **Customizable Rewind Duration:** Easily adjust the rewind duration from **10s to 30s** (in 5s increments) directly from the player: hover the rewind button and pick a value, or scroll the mouse wheel over it. Also available as a slider in the extension popup, always in sync.
+  * **Customizable Rewind Duration:** Easily adjust the rewind duration from **10s to 30s** (in 5s increments) directly from the player: hover the rewind button and pick a value, or scroll the mouse wheel over it.
   * **Go Live:** Instantly catch up to the live stream with a single click.
   * **Smooth Catch-up:** When you are behind, hover the Go Live button and move the slider to play faster (1.1x to 2x) until you are back at the live edge, without skipping anything. Moving it back to 1x, seeking or pausing stops it.
   * **Twitch-native design:** Transparent buttons (no borders), translucent grey hover circles, tactile click feedback, and Twitch-style tooltips ("Rewind Xs", "Go live").
@@ -111,7 +111,7 @@ Extension Chrome en **Manifest V3** conçue pour contourner et bloquer 100 % des
 * **Blocage de publicités ultra-fiable :** Utilise la méthode `video-swap-new` pour intercepter les Web Workers Twitch au tout début du chargement de la page (`document_start`), garantissant 100 % de blocage sans écran violet. Intègre un badge d'état natif ("Contournement de pub") qui reste affiché sur le lecteur pendant toute la durée du contournement.
 * **Boutons de Retour Rapide & Direct (Live) :**
   * Parfaitement intégrés au lecteur vidéo Twitch, positionnés de façon naturelle entre le bouton Play/Pause et le contrôle de Volume.
-  * **Durée de retour arrière personnalisable :** Ajustez facilement la durée de retour en arrière de **10s à 30s** (par paliers de 5s) directement dans le lecteur : survolez le bouton de retour et choisissez une valeur, ou utilisez la molette dessus. Également disponible via le curseur du popup, toujours synchronisé.
+  * **Durée de retour arrière personnalisable :** Ajustez facilement la durée de retour en arrière de **10s à 30s** (par paliers de 5s) directement dans le lecteur : survolez le bouton de retour et choisissez une valeur, ou utilisez la molette dessus.
   * **Retour au direct :** Revenez instantanément au live d'un seul clic.
   * **Rattrapage en douceur :** En cas de retard, survolez le bouton de retour au direct et glissez le curseur pour lire en accéléré (de x1,1 à x2) jusqu'au direct, sans rien sauter. Remettre le curseur sur x1, se déplacer dans la vidéo ou mettre en pause l'arrête.
   * **Fidélité visuelle Twitch :** Boutons transparents (sans bordures), survol circulaire gris de style Twitch, retours tactiles au clic, et info-bulles de style Twitch ("Reculer de Xs", "Retour au direct").

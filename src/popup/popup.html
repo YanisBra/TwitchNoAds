@@ -66,14 +66,15 @@
     <code id="update-cmd" style="background: var(--bg-base); padding: 6px 8px; border-radius: var(--radius-btn); display: block; font-family: monospace; font-size: 10px; color: #ff47ff; border: 0.5px solid var(--purple-border); cursor: pointer; user-select: all;">.\update.ps1</code>
   </div>
 
+  <!-- Order: player, then chat, then sidebar -->
   <div class="card">
     <div class="toggle-row">
       <div class="toggle-info">
-        <p class="toggle-label" style="margin-bottom: 2px; color: var(--text-primary); font-size: 14px; font-weight: 500;" data-i18n="claimPoints">Auto channel points</p>
-        <p style="font-size: 11px; color: var(--text-muted);" data-i18n="claimPointsHint">Automatically claims the chat bonuses</p>
+        <p class="toggle-label" style="margin-bottom: 2px; color: var(--text-primary); font-size: 14px; font-weight: 500;" data-i18n="playerRepair">Automatic repair</p>
+        <p style="font-size: 11px; color: var(--text-muted);" data-i18n="playerRepairHint">Reloads the stream if it freezes, then returns to live</p>
       </div>
       <label class="switch">
-        <input type="checkbox" id="claimPointsToggle" />
+        <input type="checkbox" id="playerRepairToggle" />
         <span class="slider"></span>
       </label>
     </div>
@@ -91,17 +92,6 @@
     <div style="border-top: 0.5px solid var(--purple-border); margin: 10px 0;"></div>
     <div class="toggle-row">
       <div class="toggle-info">
-        <p class="toggle-label" style="margin-bottom: 2px; color: var(--text-primary); font-size: 14px; font-weight: 500;" data-i18n="sidebarPins">Pin streamers</p>
-        <p style="font-size: 11px; color: var(--text-muted);" data-i18n="sidebarPinsHint">Lets you pin channels to the top of the sidebar</p>
-      </div>
-      <label class="switch">
-        <input type="checkbox" id="sidebarPinsToggle" />
-        <span class="slider"></span>
-      </label>
-    </div>
-    <div style="border-top: 0.5px solid var(--purple-border); margin: 10px 0;"></div>
-    <div class="toggle-row">
-      <div class="toggle-info">
         <p class="toggle-label" style="margin-bottom: 2px; color: var(--text-primary); font-size: 14px; font-weight: 500;" data-i18n="latency">Stream latency</p>
         <p style="font-size: 11px; color: var(--text-muted);" data-i18n="latencyHint">Shows how far behind live you are in the chat input</p>
       </div>
@@ -110,32 +100,25 @@
         <span class="slider"></span>
       </label>
     </div>
-  </div>
-
-  <div class="card">
-    <p class="card-label" data-i18n="videoPlayer">Video player</p>
-    <div class="slider-container">
-      <div class="slider-info">
-        <span class="slider-title" data-i18n="rewind">Rewind</span>
-        <span class="slider-val" id="rewindVal">30s</span>
+    <div style="border-top: 0.5px solid var(--purple-border); margin: 10px 0;"></div>
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <p class="toggle-label" style="margin-bottom: 2px; color: var(--text-primary); font-size: 14px; font-weight: 500;" data-i18n="claimPoints">Auto channel points</p>
+        <p style="font-size: 11px; color: var(--text-muted);" data-i18n="claimPointsHint">Automatically claims the chat bonuses</p>
       </div>
-      <input type="range" class="range-slider" id="rewindSlider" min="10" max="30" step="5" value="30" />
-      <div class="slider-labels">
-        <span>10s</span>
-        <span>15s</span>
-        <span>20s</span>
-        <span>25s</span>
-        <span>30s</span>
-      </div>
+      <label class="switch">
+        <input type="checkbox" id="claimPointsToggle" />
+        <span class="slider"></span>
+      </label>
     </div>
     <div style="border-top: 0.5px solid var(--purple-border); margin: 10px 0;"></div>
     <div class="toggle-row">
       <div class="toggle-info">
-        <p class="toggle-label" style="margin-bottom: 2px; color: var(--text-primary); font-size: 14px; font-weight: 500;" data-i18n="playerRepair">Automatic repair</p>
-        <p style="font-size: 11px; color: var(--text-muted);" data-i18n="playerRepairHint">Reloads the stream if it freezes, then returns to live</p>
+        <p class="toggle-label" style="margin-bottom: 2px; color: var(--text-primary); font-size: 14px; font-weight: 500;" data-i18n="sidebarPins">Pin streamers</p>
+        <p style="font-size: 11px; color: var(--text-muted);" data-i18n="sidebarPinsHint">Lets you pin channels to the top of the sidebar</p>
       </div>
       <label class="switch">
-        <input type="checkbox" id="playerRepairToggle" />
+        <input type="checkbox" id="sidebarPinsToggle" />
         <span class="slider"></span>
       </label>
     </div>

@@ -101,9 +101,6 @@
   "latencyHint": {
     "message": "Shows how far behind live you are in the chat input"
   },
-  "videoPlayer": {
-    "message": "Video player"
-  },
   "rewind": {
     "message": "Rewind"
   },

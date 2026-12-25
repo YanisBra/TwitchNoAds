@@ -292,7 +292,7 @@
         if (seconds === rewindSeconds) return;
         rewindSeconds = seconds;
         renderDuration();
-        // Shared with the popup slider and the other Twitch tabs
+        // Remembered, and shared with the other Twitch tabs
         chrome.storage.local.set({ rewindDuration: seconds });
     }
 

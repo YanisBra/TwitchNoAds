@@ -101,9 +101,6 @@
   "latencyHint": {
     "message": "Affiche le retard sur le direct dans le champ du chat"
   },
-  "videoPlayer": {
-    "message": "Lecteur vidéo"
-  },
   "rewind": {
     "message": "Retour en arrière"
   },
