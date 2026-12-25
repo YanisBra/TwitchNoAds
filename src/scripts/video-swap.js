@@ -715,7 +715,7 @@
             return realFetch.apply(this, arguments);
         };
     }
-        let adToastTimeout = null;
+    // TNA-PATCH-START: badge and optimization of TwitchNoAds, kept by update.ps1 and update.sh
     let wasAdPlaying = false;
 
     function ensureOverlayStyles() {
@@ -823,6 +823,7 @@
         }
         setTimeout(monitorLiveStatus, 1000);
     }
+    // TNA-PATCH-END
     function getPlayerAndState() {
         function findReactNode(root, constraint) {
             if (root.stateNode && constraint(root.stateNode)) {
