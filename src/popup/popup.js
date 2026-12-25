@@ -1,10 +1,12 @@
 /* ── Langue du navigateur : _locales/fr en français, _locales/en pour les autres ── */
-const t = (key) => chrome.i18n.getMessage(key);
-const LANG = t('lang');
+// Fichiers mis à jour mais extension pas encore rechargée : Chrome ne trouve pas les
+// traductions, on garde alors le texte anglais
+const t = (key, fallback) => chrome.i18n.getMessage(key) || fallback;
+const LANG = t('lang', 'en');
 
 document.documentElement.lang = LANG;
 document.querySelectorAll('[data-i18n]').forEach((el) => {
-  el.textContent = t(el.dataset.i18n);
+  el.textContent = t(el.dataset.i18n, el.textContent);
 });
 
 const LOCAL_SCRIPT_URL = chrome.runtime.getURL('src/scripts/video-swap.js');
@@ -119,22 +121,22 @@ async function checkUpdates() {
 
     // Une nouvelle release passe avant tout : elle contient aussi le script
     if (release.status === 'fulfilled' && isNewerVersion(release.value.version, installed)) {
-        showUpdateStatus(t('statusUpdateAvailable'));
+        showUpdateStatus(t('statusUpdateAvailable', 'Update available'));
         document.getElementById('release-local-ver').textContent = installed;
         document.getElementById('release-remote-ver').textContent = release.value.version;
         document.getElementById('release-link').href = release.value.url;
         document.getElementById('releaseCard').style.display = 'block';
     } else if (script.status === 'fulfilled' && script.value.remote > script.value.local) {
-        showUpdateStatus(t('statusUpdateRequired'));
+        showUpdateStatus(t('statusUpdateRequired', 'Update required'));
         document.getElementById('local-ver').textContent = script.value.local;
         document.getElementById('remote-ver').textContent = script.value.remote;
         document.getElementById('updateCard').style.display = 'block';
     } else if (release.status === 'fulfilled' && script.status === 'fulfilled') {
-        if (statusText) statusText.textContent = t('statusUpToDate');
+        if (statusText) statusText.textContent = t('statusUpToDate', 'Active and up to date');
     } else {
         // Sans réponse des deux sources, on n'affirme pas que tout est à jour
         if (statusBadge) statusBadge.classList.add('inactive');
-        if (statusText) statusText.textContent = t('statusCheckFailed');
+        if (statusText) statusText.textContent = t('statusCheckFailed', 'Check failed');
     }
 }
 
@@ -210,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cmdElement.addEventListener('click', () => {
             navigator.clipboard.writeText(cmdElement.textContent).then(() => {
                 const originalText = cmdElement.textContent;
-                cmdElement.textContent = t('copied');
+                cmdElement.textContent = t('copied', 'Copied!');
                 cmdElement.style.color = "var(--green, #22c55e)";
                 setTimeout(() => {
                     cmdElement.textContent = originalText;
