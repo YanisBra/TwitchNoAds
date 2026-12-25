@@ -166,6 +166,13 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.stat-unit {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0;
+}
+
 .stat-label {
   font-size: 14px;
   color: var(--text-muted);
@@ -343,4 +350,14 @@ input:checked + .slider:before {
   font-size: 10px;
   color: var(--text-muted);
   padding: 0 2px;
+}
+
+/* ── Ouverte dans la page Twitch : laisse la place à la barre de défilement ── */
+.embedded {
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-dim) transparent;
+}
+
+.embedded body {
+  width: auto;
 }

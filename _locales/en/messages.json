@@ -1,0 +1,131 @@
+{
+  "lang": {
+    "message": "en"
+  },
+  "extDescription": {
+    "message": "Improves Twitch playback by removing stream interruptions and lowering background CPU/GPU load."
+  },
+  "adTimeSaved": {
+    "message": "Ad time skipped"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "adBlocker": {
+    "message": "Ad blocker"
+  },
+  "statusChecking": {
+    "message": "Checking..."
+  },
+  "statusUpdateAvailable": {
+    "message": "Update available"
+  },
+  "statusUpdateRequired": {
+    "message": "Update required"
+  },
+  "statusUpToDate": {
+    "message": "Active and up to date"
+  },
+  "statusCheckFailed": {
+    "message": "Check failed"
+  },
+  "releaseTitle": {
+    "message": "New version available!"
+  },
+  "releaseInstalled": {
+    "message": "Installed: v"
+  },
+  "releaseRemote": {
+    "message": "GitHub: v"
+  },
+  "releaseLink": {
+    "message": "View the release on GitHub"
+  },
+  "scriptTitle": {
+    "message": "Update available!"
+  },
+  "scriptLocal": {
+    "message": "Local: v"
+  },
+  "scriptRemote": {
+    "message": "Online: v"
+  },
+  "scriptRun": {
+    "message": "Run this script:"
+  },
+  "copied": {
+    "message": "Copied!"
+  },
+  "claimPoints": {
+    "message": "Auto channel points"
+  },
+  "claimPointsHint": {
+    "message": "Automatically claims the chat bonuses"
+  },
+  "bgSaver": {
+    "message": "Background saver"
+  },
+  "bgSaverHint": {
+    "message": "Lowers the quality to 160p when the tab is hidden"
+  },
+  "sidebarPins": {
+    "message": "Pin streamers"
+  },
+  "sidebarPinsHint": {
+    "message": "Lets you pin channels to the top of the sidebar"
+  },
+  "latency": {
+    "message": "Stream latency"
+  },
+  "latencyHint": {
+    "message": "Shows how far behind live you are in the chat input"
+  },
+  "videoPlayer": {
+    "message": "Video player"
+  },
+  "rewind": {
+    "message": "Rewind"
+  },
+  "playerRepair": {
+    "message": "Automatic repair"
+  },
+  "playerRepairHint": {
+    "message": "Reloads the stream if it freezes, then returns to live"
+  },
+  "rewindBy": {
+    "message": "Rewind $1s"
+  },
+  "rewindDuration": {
+    "message": "Rewind duration"
+  },
+  "secondsValue": {
+    "message": "$1 seconds"
+  },
+  "goLive": {
+    "message": "Go live"
+  },
+  "catchUp": {
+    "message": "Catch up to live"
+  },
+  "catchUpSpeed": {
+    "message": "Catch-up speed"
+  },
+  "liveIn": {
+    "message": "Live in $1"
+  },
+  "playbackRate": {
+    "message": "$1x"
+  },
+  "settingsLabel": {
+    "message": "TwitchNoAds settings"
+  },
+  "pinStreamer": {
+    "message": "Pin $1"
+  },
+  "latencyValue": {
+    "message": "Latency: $1 s"
+  },
+  "adBypass": {
+    "message": "Bypassing ad"
+  }
+}

@@ -5,12 +5,13 @@ Chrome extension in **Manifest V3** designed to bypass and block 100% of ads on 
 ---
 
 ## 🎯 Features
-* **Ultra-Reliable Ad Blocking:** Uses the `video-swap-new` method to intercept Twitch Web Workers at the very beginning of page loading (`document_start`), guaranteeing 100% blocking without purple screens. Features a persistent, native-style status badge ("Contournement de pub") on the player during the ad bypass.
+* **Ultra-Reliable Ad Blocking:** Uses the `video-swap-new` method to intercept Twitch Web Workers at the very beginning of page loading (`document_start`), guaranteeing 100% blocking without purple screens. Features a persistent, native-style status badge ("Bypassing ad") on the player during the ad bypass.
 * **Quick Rewind & Live Buttons:**
   * Perfectly integrated into the Twitch video player, naturally positioned between the Play/Pause button and the Volume control.
-  * **Customizable Rewind Duration:** Easily adjust the rewind duration from **10s to 30s** (in 5s increments) using a slider in the extension popup. Updates in real-time on the player without refreshing the page!
+  * **Customizable Rewind Duration:** Easily adjust the rewind duration from **10s to 30s** (in 5s increments) directly from the player: hover the rewind button and pick a value, or scroll the mouse wheel over it. Also available as a slider in the extension popup, always in sync.
   * **Go Live:** Instantly catch up to the live stream with a single click.
-  * **Twitch-native design:** Transparent buttons (no borders), translucent grey hover circles, tactile click feedback, and Twitch-style tooltips ("Rewind Xs", "Go Live").
+  * **Smooth Catch-up:** When you are behind, hover the Go Live button and move the slider to play faster (1.1x to 2x) until you are back at the live edge, without skipping anything. Moving it back to 1x, seeking or pausing stops it.
+  * **Twitch-native design:** Transparent buttons (no borders), translucent grey hover circles, tactile click feedback, and Twitch-style tooltips ("Rewind Xs", "Go live").
 * **Automatic Channel Points Claimer:**
   * Automatically claims channel points as soon as they appear in the chat.
   * Multi-language support, compatible with French and English Twitch chats.
@@ -24,7 +25,18 @@ Chrome extension in **Manifest V3** designed to bypass and block 100% of ads on 
   * Pin your favorite channels to the top of the sidebar.
   * Drag and drop to reorder pinned streamers.
   * Configurable via an on/off toggle in the popup (**disabled by default**).
-* **Update Checker:** The popup checks in real-time if a new version of the bypass script is available on the GitHub repository.
+* **Live Latency in Chat:**
+  * Shows how far behind the broadcaster you are, right in the chat input, updated every second.
+  * Read directly from the player, without opening Twitch's "Video Stats" overlay.
+  * Configurable via an on/off toggle in the popup (**enabled by default**).
+* **Automatic Player Repair:**
+  * Reloads the live player by itself when it shows an error or stays frozen for 10 seconds, then resumes at the live edge.
+  * Ignores pauses and rewinds, and gives ad bypassing more time before stepping in.
+  * Configurable via an on/off toggle in the popup (**enabled by default**).
+* **Ad Time Saved:** The popup shows how much ad time you skipped, based on the ad durations declared by Twitch.
+* **Settings in the Twitch Top Bar:** An icon next to your avatar opens the extension settings directly on the page.
+* **English and French:** The popup and everything shown on Twitch follow your browser language: French if it is set to French, English otherwise.
+* **Update Checker:** Each time it opens, the popup checks GitHub for a newer release of the extension, and for a newer version of the bypass script.
 * **1-Click Update:** Dedicated scripts (PowerShell `update.ps1` for Windows and Bash `update.sh` for macOS/Linux) let you instantly update the bypass script.
 
 ---
@@ -80,8 +92,9 @@ Extension Chrome en **Manifest V3** conçue pour contourner et bloquer 100 % des
 * **Blocage de publicités ultra-fiable :** Utilise la méthode `video-swap-new` pour intercepter les Web Workers Twitch au tout début du chargement de la page (`document_start`), garantissant 100 % de blocage sans écran violet. Intègre un badge d'état natif ("Contournement de pub") qui reste affiché sur le lecteur pendant toute la durée du contournement.
 * **Boutons de Retour Rapide & Direct (Live) :**
   * Parfaitement intégrés au lecteur vidéo Twitch, positionnés de façon naturelle entre le bouton Play/Pause et le contrôle de Volume.
-  * **Durée de retour arrière personnalisable :** Ajustez facilement la durée de retour en arrière de **10s à 30s** (par paliers de 5s) via un curseur dans le popup de l'extension. Se met à jour en temps réel sur le lecteur sans rafraîchir la page !
+  * **Durée de retour arrière personnalisable :** Ajustez facilement la durée de retour en arrière de **10s à 30s** (par paliers de 5s) directement dans le lecteur : survolez le bouton de retour et choisissez une valeur, ou utilisez la molette dessus. Également disponible via le curseur du popup, toujours synchronisé.
   * **Retour au direct :** Revenez instantanément au live d'un seul clic.
+  * **Rattrapage en douceur :** En cas de retard, survolez le bouton de retour au direct et glissez le curseur pour lire en accéléré (de x1,1 à x2) jusqu'au direct, sans rien sauter. Remettre le curseur sur x1, se déplacer dans la vidéo ou mettre en pause l'arrête.
   * **Fidélité visuelle Twitch :** Boutons transparents (sans bordures), survol circulaire gris de style Twitch, retours tactiles au clic, et info-bulles de style Twitch ("Reculer de Xs", "Retour au direct").
 * **Collecte automatique des Points de Chaîne :**
   * Clique automatiquement sur les coffres de points bonus du chat dès qu'ils apparaissent.
@@ -96,7 +109,18 @@ Extension Chrome en **Manifest V3** conçue pour contourner et bloquer 100 % des
   * Épinglez vos chaînes favorites en haut de la barre latérale.
   * Glissez-déposez pour réordonner les streamers épinglés.
   * Configurable via un interrupteur dans le popup (**désactivé par défaut**).
-* **Vérification des mises à jour :** La popup vérifie en temps réel s'il existe une nouvelle version du script de contournement sur le dépôt GitHub.
+* **Latence du live dans le chat :**
+  * Affiche votre retard sur le streamer directement dans le champ du chat, actualisé chaque seconde.
+  * Lue directement dans le lecteur, sans ouvrir les « Statistiques de la vidéo » de Twitch.
+  * Configurable via un interrupteur dans le popup (**activé par défaut**).
+* **Réparation automatique du lecteur :**
+  * Recharge le live tout seul en cas d'erreur ou d'image figée depuis 10 secondes, puis revient au direct.
+  * Ignore les pauses et les retours en arrière, et laisse plus de temps au contournement des pubs avant d'intervenir.
+  * Configurable via un interrupteur dans le popup (**activé par défaut**).
+* **Temps de pub évité :** La popup affiche le temps de pub que vous n'avez pas subi, d'après la durée des pubs déclarée par Twitch.
+* **Réglages dans la barre du haut de Twitch :** Une icône près de votre avatar ouvre les réglages de l'extension directement sur la page.
+* **Français et anglais :** La popup et tout ce qui s'affiche sur Twitch suivent la langue de votre navigateur : français s'il est en français, anglais sinon.
+* **Vérification des mises à jour :** À chaque ouverture, la popup vérifie sur GitHub s'il existe une release plus récente de l'extension, ainsi qu'une nouvelle version du script de contournement.
 * **Mise à jour en 1 clic :** Des scripts dédiés (PowerShell `update.ps1` pour Windows et Bash `update.sh` pour macOS/Linux) permettent de mettre à jour instantanément le code de contournement.
 
 ---

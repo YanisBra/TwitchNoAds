@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "TwitchNoAds",
-  "version": "2.6.4",
-  "description": "Optimise l'expérience de lecture Twitch en éliminant les interruptions de flux et en réduisant la charge CPU/GPU en arrière-plan.",
+  "version": "2.6.5",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
   "permissions": ["storage"],
   "host_permissions": [
     "*://*.twitch.tv/*",
@@ -11,7 +12,7 @@
   "content_scripts": [
     {
       "matches": ["*://*.twitch.tv/*"],
-      "js": ["src/scripts/video-swap.js"],
+      "js": ["src/scripts/ad-time-tracker.js", "src/scripts/video-swap.js"],
       "run_at": "document_start",
       "world": "MAIN"
     },
@@ -22,12 +23,12 @@
     },
     {
       "matches": ["*://*.twitch.tv/*"],
-      "js": ["src/scripts/player-controls.js", "src/scripts/channel-points.js", "src/scripts/sidebar-pins.js"],
+      "js": ["src/scripts/player-controls.js", "src/scripts/channel-points.js", "src/scripts/sidebar-pins.js", "src/scripts/top-nav-settings.js"],
       "run_at": "document_idle"
     },
     {
       "matches": ["*://*.twitch.tv/*"],
-      "js": ["src/scripts/background-saver.js"],
+      "js": ["src/scripts/background-saver.js", "src/scripts/latency-display.js", "src/scripts/player-repair.js"],
       "run_at": "document_idle",
       "world": "MAIN"
     }
@@ -42,7 +43,7 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["src/assets/live.png", "src/assets/rewind.png", "src/assets/Pin.png"],
+      "resources": ["src/assets/live.png", "src/assets/rewind.png", "src/assets/Pin.png", "src/popup/popup.html"],
       "matches": ["*://*.twitch.tv/*"]
     }
   ]

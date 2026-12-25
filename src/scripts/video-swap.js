@@ -733,6 +733,7 @@
     }
 
     function updateAdblockBanner(data) {
+        if (!data.hasAds && !wasAdPlaying) return;// Called on every playlist refresh, nothing to show or hide
         const playerRootDiv = document.querySelector('.video-player');
         if (playerRootDiv != null) {
             let adBlockDiv = null;
@@ -774,7 +775,7 @@
                         flex-shrink: 0;
                         display: inline-block;
                     "></span>
-                    <span id="tna-title" style="color: #c084fc; font-weight: 600; letter-spacing: -0.01em;">Contournement de pub</span>
+                    <span id="tna-title" style="color: #c084fc; font-weight: 600; letter-spacing: -0.01em;">${document.documentElement.dataset.tnaAdBypass || 'Bypassing ad'}</span>
                 </div>`;
                 playerRootDiv.appendChild(adBlockDiv);
             }
@@ -808,14 +809,17 @@
         }
     }
     function monitorLiveStatus() {
-        if (!twitchPlayerAndState?.player?.core || !twitchPlayerAndState?.state) {
-            twitchPlayerAndState = getPlayerAndState();
-        }
-        const isLive = twitchPlayerAndState?.state?.props?.content?.type === 'live';
-        if (!isLive) {
-            updateAdblockBanner({
-                hasAds: false
-            });
+        // Only needed to hide the badge: getPlayerAndState() walks the whole React tree, so don't run it every second otherwise
+        if (wasAdPlaying) {
+            if (!twitchPlayerAndState?.player?.core || !twitchPlayerAndState?.state) {
+                twitchPlayerAndState = getPlayerAndState();
+            }
+            const isLive = twitchPlayerAndState?.state?.props?.content?.type === 'live';
+            if (!isLive) {
+                updateAdblockBanner({
+                    hasAds: false
+                });
+            }
         }
         setTimeout(monitorLiveStatus, 1000);
     }

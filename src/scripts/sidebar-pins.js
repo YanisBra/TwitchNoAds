@@ -19,7 +19,9 @@
     ]);
 
     let pinnedStreamers = [];
-    let observer = null;
+    let observer = null;         // watches the sidebar only
+    let mountObserver = null;    // watches the page for a new sidebar element
+    let observedSidebar = null;
     let processDebounce = null;
     let draggedUsername = null;
     let autoExpandAttempts = 0; // allow up to 5 clicks on "Afficher plus"
@@ -193,8 +195,8 @@
         const btn = document.createElement('button');
         btn.className = 'tna-pin-btn';
         btn.setAttribute('data-tna-for', username);
-        btn.setAttribute('aria-label', 'Épingler ' + username);
-        btn.setAttribute('title', 'Épingler ' + username);
+        btn.setAttribute('aria-label', chrome.i18n.getMessage('pinStreamer', [username]));
+        btn.setAttribute('title', chrome.i18n.getMessage('pinStreamer', [username]));
 
         const img = document.createElement('img');
         img.src = PIN_IMG_URL;
@@ -257,17 +259,21 @@
                 container.style.flexDirection = 'column';
             }
 
-            // Reset all orders
-            cards.forEach(c => { c.style.order = '0'; });
-
             // Pinned + live streamers float to top (negative order)
+            const orders = new Map();
             let order = -100;
             pinnedStreamers.forEach(username => {
                 const card = cards.find(c => c.getAttribute(CARD_ATTR) === username);
                 if (!card) return;
                 if (isLive(card)) {
-                    card.style.order = String(order++);
+                    orders.set(card, String(order++));
                 }
+            });
+
+            // Only touch the cards whose position changed
+            cards.forEach(card => {
+                const newOrder = orders.get(card) ?? '0';
+                if (card.style.order !== newOrder) card.style.order = newOrder;
             });
         });
     }
@@ -355,7 +361,7 @@
         }
     }
 
-    // ── MutationObserver — watches the entire body for React re-renders ──────────
+    // ── MutationObservers — follow React re-renders of the sidebar ───────────────
     function scheduleProcess() {
         if (processDebounce) clearTimeout(processDebounce);
         processDebounce = setTimeout(() => {
@@ -364,15 +370,39 @@
         }, 150); // 150ms debounce: fast enough to re-inject before user notices
     }
 
+    function observeSidebar() {
+        // Almost always true: chat messages and the like stop here
+        if (observedSidebar && observedSidebar.isConnected) return;
+
+        const sidebar = document.querySelector('[data-a-target="side-nav-bar"]');
+        if (!sidebar) return;
+
+        observedSidebar = sidebar;
+        observer.disconnect();
+        observer.observe(sidebar, { childList: true, characterData: true, subtree: true });
+        scheduleProcess();
+    }
+
     function startObserver() {
-        if (observer) observer.disconnect();
+        stopObserver();
         observer = new MutationObserver(mutations => {
-            // Only re-process if nodes were added (React re-renders add nodes)
-            if (mutations.some(m => m.addedNodes.length > 0)) {
+            // Nodes added, or a text updated in place (viewer count, live status)
+            if (mutations.some(m => m.type === 'characterData' || m.addedNodes.length > 0)) {
                 scheduleProcess();
             }
         });
-        observer.observe(document.body, { childList: true, subtree: true });
+        // Twitch recreates the sidebar when it is collapsed / expanded
+        mountObserver = new MutationObserver(observeSidebar);
+        mountObserver.observe(document.body, { childList: true, subtree: true });
+        observeSidebar();
+    }
+
+    function stopObserver() {
+        if (observer) observer.disconnect();
+        if (mountObserver) mountObserver.disconnect();
+        observer = null;
+        mountObserver = null;
+        observedSidebar = null;
     }
 
     // ── Auto-expand "Afficher plus" if a pinned streamer is hidden ────────────────
@@ -486,10 +516,7 @@
         if (!initialized) return;
         initialized = false;
 
-        if (observer) {
-            observer.disconnect();
-            observer = null;
-        }
+        stopObserver();
         if (processDebounce) {
             clearTimeout(processDebounce);
             processDebounce = null;

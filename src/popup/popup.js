@@ -1,8 +1,18 @@
+/* ── Langue du navigateur : _locales/fr en français, _locales/en pour les autres ── */
+const t = (key) => chrome.i18n.getMessage(key);
+const LANG = t('lang');
+
+document.documentElement.lang = LANG;
+document.querySelectorAll('[data-i18n]').forEach((el) => {
+  el.textContent = t(el.dataset.i18n);
+});
+
 const LOCAL_SCRIPT_URL = chrome.runtime.getURL('src/scripts/video-swap.js');
 const REMOTE_SCRIPT_URL = 'https://raw.githubusercontent.com/pixeltris/TwitchAdSolutions/master/video-swap-new/video-swap-new.user.js';
+const LATEST_RELEASE_URL = 'https://api.github.com/repos/YanisBra/TwitchNoAds/releases/latest';
 const VERSION_REGEX = /const\s+ourTwitchAdSolutionsVersion\s*=\s*(\d+);/;
 
-const adsCountEl  = document.getElementById('adsCount');
+const adTimeEl    = document.getElementById('adTimeSaved');
 const resetBtn    = document.getElementById('resetBtn');
 const statusBadge = document.getElementById('statusBadge');
 const statusDot   = document.getElementById('statusDot');
@@ -11,78 +21,120 @@ const versionEl   = document.getElementById('versionText');
 
 /* ── Version (mise à jour via checkUpdates) ── */
 
-/* ── Affiche le compteur ── */
-function renderCount(n) {
-  if (adsCountEl) {
-    adsCountEl.textContent = n.toLocaleString('fr-FR');
-  }
+/* ── Affiche le temps de pub évité : « 45 s », « 3 min 12 s », « 1 h 24 min » ── */
+function renderAdTime(totalSeconds) {
+  if (!adTimeEl) return;
+  const total = Math.round(totalSeconds);
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor(total / 60) % 60;
+  const seconds = total % 60;
+
+  let parts = [[seconds, 's']];
+  if (hours > 0) parts = [[hours, 'h'], [minutes, 'min']];
+  else if (minutes > 0) parts = [[minutes, 'min'], [seconds, 's']];
+
+  adTimeEl.replaceChildren(...parts.flatMap(([value, unit]) => {
+    const unitEl = document.createElement('span');
+    unitEl.className = 'stat-unit';
+    unitEl.textContent = ` ${unit} `;
+    return [value.toLocaleString(LANG), unitEl];
+  }));
 }
 
 /* ── Lecture depuis le storage ── */
-chrome.storage.local.get(['adsBypassed'], (data) => {
-  renderCount(data.adsBypassed ?? 0);
+chrome.storage.local.get(['adSecondsSaved'], (data) => {
+  renderAdTime(data.adSecondsSaved ?? 0);
 });
 
 /* ── Reset ── */
 if (resetBtn) {
   resetBtn.addEventListener('click', () => {
-    chrome.storage.local.set({ adsBypassed: 0 }, () => {
-      renderCount(0);
+    chrome.storage.local.set({ adSecondsSaved: 0 }, () => {
+      renderAdTime(0);
     });
   });
 }
 
 /* ── Storage listener for live updates ── */
 chrome.storage.onChanged.addListener((changes, namespace) => {
-    if (namespace === 'local' && changes.adsBypassed) {
-        renderCount(changes.adsBypassed.newValue || 0);
+    if (namespace === 'local' && changes.adSecondsSaved) {
+        renderAdTime(changes.adSecondsSaved.newValue || 0);
     }
 });
 
 /* ── Update checker ── */
+// Compare deux versions « 2.6.5 » / « v2.7 » nombre par nombre (2.10 > 2.9)
+function isNewerVersion(candidate, current) {
+    const parse = (v) => v.replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+    const a = parse(candidate);
+    const b = parse(current);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        const diff = (a[i] ?? 0) - (b[i] ?? 0);
+        if (diff !== 0) return diff > 0;
+    }
+    return false;
+}
+
+// Dernière release de l'extension (brouillons et préversions exclus par GitHub)
+async function fetchLatestRelease() {
+    const res = await fetch(LATEST_RELEASE_URL, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`GitHub : ${res.status}`);
+    const release = await res.json();
+    if (!release.tag_name) throw new Error('Release sans version');
+    return { version: release.tag_name.replace(/^v/i, ''), url: release.html_url };
+}
+
+// Script de contournement : version locale et version en ligne
+async function fetchScriptVersions() {
+    const localText = await (await fetch(LOCAL_SCRIPT_URL)).text();
+    const localMatch = localText.match(VERSION_REGEX);
+    const local = localMatch ? parseInt(localMatch[1], 10) : 0;
+
+    if (versionEl && local > 0) {
+        versionEl.textContent = `v${local}`;
+    }
+
+    const remoteRes = await fetch(REMOTE_SCRIPT_URL + '?t=' + Date.now());
+    if (!remoteRes.ok) throw new Error(`Script distant : ${remoteRes.status}`);
+    const remoteMatch = (await remoteRes.text()).match(VERSION_REGEX);
+    return { local, remote: remoteMatch ? parseInt(remoteMatch[1], 10) : 0 };
+}
+
+function showUpdateStatus(text) {
+    if (statusBadge) {
+        statusBadge.style.background = 'rgba(255, 71, 71, 0.1)';
+        statusBadge.style.color = '#ff4747';
+        statusBadge.style.borderColor = 'rgba(255, 71, 71, 0.2)';
+    }
+    if (statusDot) {
+        statusDot.style.backgroundColor = '#ff4747';
+        statusDot.style.boxShadow = '0 0 8px #ff4747';
+    }
+    if (statusText) statusText.textContent = text;
+}
+
 async function checkUpdates() {
-    try {
-        const localRes = await fetch(LOCAL_SCRIPT_URL);
-        const localText = await localRes.text();
-        const localMatch = localText.match(VERSION_REGEX);
-        const localVersion = localMatch ? parseInt(localMatch[1], 10) : 0;
-        
-        if (versionEl && localVersion > 0) {
-            versionEl.textContent = `v${localVersion}`;
-        }
+    const [release, script] = await Promise.allSettled([fetchLatestRelease(), fetchScriptVersions()]);
+    const installed = chrome.runtime.getManifest().version;
 
-        const remoteRes = await fetch(REMOTE_SCRIPT_URL + '?t=' + Date.now());
-        const remoteText = await remoteRes.text();
-        const remoteMatch = remoteText.match(VERSION_REGEX);
-        const remoteVersion = remoteMatch ? parseInt(remoteMatch[1], 10) : 0;
-
-        if (remoteVersion > localVersion) {
-            if (statusBadge) {
-                statusBadge.style.background = 'rgba(255, 71, 71, 0.1)';
-                statusBadge.style.color = '#ff4747';
-                statusBadge.style.borderColor = 'rgba(255, 71, 71, 0.2)';
-            }
-            if (statusDot) {
-                statusDot.style.backgroundColor = '#ff4747';
-                statusDot.style.boxShadow = '0 0 8px #ff4747';
-            }
-            if (statusText) {
-                statusText.textContent = 'Mise à jour requise';
-            }
-
-            const container = document.getElementById('updateCard');
-            const localVerSpan = document.getElementById('local-ver');
-            const remoteVerSpan = document.getElementById('remote-ver');
-
-            if (localVerSpan) localVerSpan.textContent = localVersion;
-            if (remoteVerSpan) remoteVerSpan.textContent = remoteVersion;
-            if (container) container.style.display = 'block';
-        } else {
-            if (statusText) statusText.textContent = 'Actif et à jour';
-        }
-    } catch (error) {
+    // Une nouvelle release passe avant tout : elle contient aussi le script
+    if (release.status === 'fulfilled' && isNewerVersion(release.value.version, installed)) {
+        showUpdateStatus(t('statusUpdateAvailable'));
+        document.getElementById('release-local-ver').textContent = installed;
+        document.getElementById('release-remote-ver').textContent = release.value.version;
+        document.getElementById('release-link').href = release.value.url;
+        document.getElementById('releaseCard').style.display = 'block';
+    } else if (script.status === 'fulfilled' && script.value.remote > script.value.local) {
+        showUpdateStatus(t('statusUpdateRequired'));
+        document.getElementById('local-ver').textContent = script.value.local;
+        document.getElementById('remote-ver').textContent = script.value.remote;
+        document.getElementById('updateCard').style.display = 'block';
+    } else if (release.status === 'fulfilled' && script.status === 'fulfilled') {
+        if (statusText) statusText.textContent = t('statusUpToDate');
+    } else {
+        // Sans réponse des deux sources, on n'affirme pas que tout est à jour
         if (statusBadge) statusBadge.classList.add('inactive');
-        if (statusText) statusText.textContent = 'Vérification impossible';
+        if (statusText) statusText.textContent = t('statusCheckFailed');
     }
 }
 
@@ -125,6 +177,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const latencyToggle = document.getElementById('latencyToggle');
+    if (latencyToggle) {
+        chrome.storage.local.get(['showLatency'], (data) => {
+            // Option is enabled (true) by default
+            latencyToggle.checked = data.showLatency ?? true;
+        });
+
+        latencyToggle.addEventListener('change', () => {
+            chrome.storage.local.set({ showLatency: latencyToggle.checked });
+        });
+    }
+
+    const playerRepairToggle = document.getElementById('playerRepairToggle');
+    if (playerRepairToggle) {
+        chrome.storage.local.get(['autoRepairPlayer'], (data) => {
+            // Option is enabled (true) by default
+            playerRepairToggle.checked = data.autoRepairPlayer ?? true;
+        });
+
+        playerRepairToggle.addEventListener('change', () => {
+            chrome.storage.local.set({ autoRepairPlayer: playerRepairToggle.checked });
+        });
+    }
+
     const cmdElement = document.getElementById('update-cmd');
     if (cmdElement) {
         // Détecter l'OS pour afficher la bonne commande
@@ -134,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cmdElement.addEventListener('click', () => {
             navigator.clipboard.writeText(cmdElement.textContent).then(() => {
                 const originalText = cmdElement.textContent;
-                cmdElement.textContent = "Copié !";
+                cmdElement.textContent = t('copied');
                 cmdElement.style.color = "var(--green, #22c55e)";
                 setTimeout(() => {
                     cmdElement.textContent = originalText;
@@ -160,3 +236,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+/* ── Ouverte dans la page Twitch (top-nav-settings.js) ── */
+if (window.parent !== window) {
+    document.documentElement.classList.add('embedded');
+
+    // Le panneau s'adapte à la hauteur du contenu
+    new ResizeObserver(() => {
+        window.parent.postMessage({ type: 'TNA_POPUP_HEIGHT', height: document.body.offsetHeight }, '*');
+    }).observe(document.body);
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') window.parent.postMessage({ type: 'TNA_POPUP_CLOSE' }, '*');
+    });
+}

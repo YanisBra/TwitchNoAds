@@ -1,0 +1,131 @@
+{
+  "lang": {
+    "message": "fr"
+  },
+  "extDescription": {
+    "message": "Optimise l'expérience de lecture Twitch en éliminant les interruptions de flux et en réduisant la charge CPU/GPU en arrière-plan."
+  },
+  "adTimeSaved": {
+    "message": "Temps de pub évité"
+  },
+  "reset": {
+    "message": "Réinitialiser"
+  },
+  "adBlocker": {
+    "message": "Bloqueur de publicité"
+  },
+  "statusChecking": {
+    "message": "Vérification..."
+  },
+  "statusUpdateAvailable": {
+    "message": "Mise à jour disponible"
+  },
+  "statusUpdateRequired": {
+    "message": "Mise à jour requise"
+  },
+  "statusUpToDate": {
+    "message": "Actif et à jour"
+  },
+  "statusCheckFailed": {
+    "message": "Vérification impossible"
+  },
+  "releaseTitle": {
+    "message": "Nouvelle version disponible !"
+  },
+  "releaseInstalled": {
+    "message": "Installée : v"
+  },
+  "releaseRemote": {
+    "message": "GitHub : v"
+  },
+  "releaseLink": {
+    "message": "Voir la release sur GitHub"
+  },
+  "scriptTitle": {
+    "message": "Mise à jour disponible !"
+  },
+  "scriptLocal": {
+    "message": "Locale : v"
+  },
+  "scriptRemote": {
+    "message": "En ligne : v"
+  },
+  "scriptRun": {
+    "message": "Lancez ce script :"
+  },
+  "copied": {
+    "message": "Copié !"
+  },
+  "claimPoints": {
+    "message": "Points de chaîne auto"
+  },
+  "claimPointsHint": {
+    "message": "Récolte automatiquement les bonus du chat"
+  },
+  "bgSaver": {
+    "message": "Économiseur d'arrière-plan"
+  },
+  "bgSaverHint": {
+    "message": "Baisse la qualité à 160p quand l'onglet est masqué"
+  },
+  "sidebarPins": {
+    "message": "Épingler des streamers"
+  },
+  "sidebarPinsHint": {
+    "message": "Permet d'épingler des chaînes en haut de la barre latérale"
+  },
+  "latency": {
+    "message": "Latence du live"
+  },
+  "latencyHint": {
+    "message": "Affiche le retard sur le direct dans le champ du chat"
+  },
+  "videoPlayer": {
+    "message": "Lecteur vidéo"
+  },
+  "rewind": {
+    "message": "Retour en arrière"
+  },
+  "playerRepair": {
+    "message": "Réparation automatique"
+  },
+  "playerRepairHint": {
+    "message": "Recharge le live s'il se fige, puis revient au direct"
+  },
+  "rewindBy": {
+    "message": "Reculer de $1s"
+  },
+  "rewindDuration": {
+    "message": "Durée du retour en arrière"
+  },
+  "secondsValue": {
+    "message": "$1 secondes"
+  },
+  "goLive": {
+    "message": "Retour au direct"
+  },
+  "catchUp": {
+    "message": "Rattraper le direct"
+  },
+  "catchUpSpeed": {
+    "message": "Vitesse du rattrapage"
+  },
+  "liveIn": {
+    "message": "Direct dans $1"
+  },
+  "playbackRate": {
+    "message": "x$1"
+  },
+  "settingsLabel": {
+    "message": "Paramètres de TwitchNoAds"
+  },
+  "pinStreamer": {
+    "message": "Épingler $1"
+  },
+  "latencyValue": {
+    "message": "Latence : $1 s"
+  },
+  "adBypass": {
+    "message": "Contournement de pub"
+  }
+}
