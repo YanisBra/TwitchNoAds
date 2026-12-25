@@ -204,7 +204,38 @@ body {
   transform: scale(0.97);
 }
 
+/* ── Extension update ── */
+.release-cmd {
+  display: block;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border: 0.5px solid var(--purple-border);
+  border-radius: var(--radius-btn);
+  background: var(--bg-base);
+  color: #ff47ff;
+  font-family: monospace;
+  font-size: 11px;
+  user-select: all;
+}
+
+.reload-btn {
+  width: 100%;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius-btn);
+  background: #ff47ff;
+  color: #12101a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reload-btn:hover {
+  background: #ff70ff;
+}
+
 /* ── Focus ring (accessibility) ── */
+.reload-btn:focus-visible,
 .reset-btn:focus-visible {
   outline: 2px solid var(--purple-primary);
   outline-offset: 2px;

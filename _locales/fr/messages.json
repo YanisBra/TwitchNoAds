@@ -41,6 +41,27 @@
   "releaseLink": {
     "message": "Voir la release sur GitHub"
   },
+  "statusReloadRequired": {
+    "message": "Rechargement requis"
+  },
+  "releaseHow": {
+    "message": "Lancez ceci dans le dossier de l'extension :"
+  },
+  "releaseHowWindows": {
+    "message": "Dans le dossier de l'extension, double-cliquez sur :"
+  },
+  "reloadTitle": {
+    "message": "Mise à jour téléchargée !"
+  },
+  "reloadReady": {
+    "message": "Prête : v"
+  },
+  "reloadButton": {
+    "message": "Recharger l'extension"
+  },
+  "reloadHint": {
+    "message": "Actualisez ensuite vos onglets Twitch ouverts."
+  },
   "scriptTitle": {
     "message": "Mise à jour disponible !"
   },

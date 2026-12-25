@@ -41,6 +41,27 @@
   "releaseLink": {
     "message": "View the release on GitHub"
   },
+  "statusReloadRequired": {
+    "message": "Reload required"
+  },
+  "releaseHow": {
+    "message": "Run this in the extension folder:"
+  },
+  "releaseHowWindows": {
+    "message": "In the extension folder, double-click:"
+  },
+  "reloadTitle": {
+    "message": "Update downloaded!"
+  },
+  "reloadReady": {
+    "message": "Ready: v"
+  },
+  "reloadButton": {
+    "message": "Reload the extension"
+  },
+  "reloadHint": {
+    "message": "Then refresh your open Twitch tabs."
+  },
   "scriptTitle": {
     "message": "Update available!"
   },

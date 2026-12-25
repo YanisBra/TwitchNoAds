@@ -43,7 +43,18 @@
     <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 8px;">
         <span data-i18n="releaseInstalled">Installed: v</span><span id="release-local-ver">?</span> &rarr; <span data-i18n="releaseRemote">GitHub: v</span><span id="release-remote-ver">?</span>
     </div>
+    <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 6px;" id="release-how" data-i18n="releaseHow">Run this in the extension folder:</div>
+    <code id="release-cmd" class="release-cmd">bash update-extension.sh</code>
     <a id="release-link" href="https://github.com/YanisBra/TwitchNoAds/releases/latest" target="_blank" rel="noopener noreferrer" style="font-size: 12px; font-weight: 600; color: #ff47ff;" data-i18n="releaseLink">View the release on GitHub</a>
+  </div>
+
+  <div class="card" id="reloadCard" style="display: none; border-color: #ff47ff; background: rgba(255, 71, 255, 0.05);">
+    <p class="card-label" style="color: #ff47ff; font-weight: bold;" data-i18n="reloadTitle">Update downloaded!</p>
+    <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 8px;">
+        <span data-i18n="releaseInstalled">Installed: v</span><span id="reload-local-ver">?</span> &rarr; <span data-i18n="reloadReady">Ready: v</span><span id="reload-new-ver">?</span>
+    </div>
+    <button class="reload-btn" id="reloadBtn" data-i18n="reloadButton">Reload the extension</button>
+    <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px;" data-i18n="reloadHint">Then refresh your open Twitch tabs.</p>
   </div>
 
   <div class="card" id="updateCard" style="display: none; border-color: #ff47ff; background: rgba(255, 71, 255, 0.05);">

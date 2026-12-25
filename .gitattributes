@@ -1,2 +1,4 @@
 # With Windows line endings, macOS and Linux cannot run the script
 *.sh text eol=lf
+# cmd.exe needs Windows line endings
+*.cmd text eol=crlf

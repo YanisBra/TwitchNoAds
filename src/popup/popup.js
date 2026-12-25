@@ -86,6 +86,27 @@ async function fetchLatestRelease() {
     return { version: release.tag_name.replace(/^v/i, ''), url: release.html_url };
 }
 
+// Version des fichiers sur le disque : Chrome les relit à chaque fois, alors que getManifest()
+// garde la version chargée. Elles diffèrent après update-extension, jusqu'au rechargement
+async function fetchDiskVersion() {
+    const res = await fetch(chrome.runtime.getURL('manifest.json'), { cache: 'no-store' });
+    return (await res.json()).version;
+}
+
+// Affiche la carte « Recharger » si une version plus récente attend sur le disque
+async function showReloadIfReady() {
+    const installed = chrome.runtime.getManifest().version;
+    const onDisk = await fetchDiskVersion().catch(() => installed);
+    if (!isNewerVersion(onDisk, installed)) return false;
+
+    showUpdateStatus(t('statusReloadRequired', 'Reload required'));
+    document.getElementById('reload-local-ver').textContent = installed;
+    document.getElementById('reload-new-ver').textContent = onDisk;
+    document.getElementById('releaseCard').style.display = 'none';
+    document.getElementById('reloadCard').style.display = 'block';
+    return true;
+}
+
 // Script de contournement : version locale et version en ligne
 async function fetchScriptVersions() {
     const localText = await (await fetch(LOCAL_SCRIPT_URL)).text();
@@ -116,6 +137,8 @@ function showUpdateStatus(text) {
 }
 
 async function checkUpdates() {
+    if (await showReloadIfReady()) return;
+
     const [release, script] = await Promise.allSettled([fetchLatestRelease(), fetchScriptVersions()]);
     const installed = chrome.runtime.getManifest().version;
 
@@ -126,6 +149,11 @@ async function checkUpdates() {
         document.getElementById('release-remote-ver').textContent = release.value.version;
         document.getElementById('release-link').href = release.value.url;
         document.getElementById('releaseCard').style.display = 'block';
+
+        // Popup restée ouverte pendant la mise à jour : le bouton apparaît tout seul
+        const timer = setInterval(async () => {
+            if (await showReloadIfReady()) clearInterval(timer);
+        }, 2000);
     } else if (script.status === 'fulfilled' && script.value.remote > script.value.local) {
         showUpdateStatus(t('statusUpdateRequired', 'Update required'));
         document.getElementById('local-ver').textContent = script.value.local;
@@ -201,6 +229,13 @@ document.addEventListener('DOMContentLoaded', () => {
         playerRepairToggle.addEventListener('change', () => {
             chrome.storage.local.set({ autoRepairPlayer: playerRepairToggle.checked });
         });
+    }
+
+    document.getElementById('reloadBtn').addEventListener('click', () => chrome.runtime.reload());
+
+    if (navigator.userAgent.includes('Windows')) {
+        document.getElementById('release-how').textContent = t('releaseHowWindows', 'In the extension folder, double-click:');
+        document.getElementById('release-cmd').textContent = 'update-extension.cmd';
     }
 
     const cmdElement = document.getElementById('update-cmd');
